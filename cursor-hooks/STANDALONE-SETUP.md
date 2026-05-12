@@ -103,6 +103,24 @@ cat > ~/.claude-mem/settings.json << 'EOF'
 EOF
 ```
 
+### Option D: OpenAI-Compatible / vLLM
+
+Use this for a local vLLM server or any OpenAI Chat Completions-compatible endpoint.
+
+```bash
+mkdir -p ~/.claude-mem
+cat > ~/.claude-mem/settings.json << 'EOF'
+{
+  "CLAUDE_MEM_PROVIDER": "openai",
+  "CLAUDE_MEM_OPENAI_BASE_URL": "http://127.0.0.1:8000/v1",
+  "CLAUDE_MEM_OPENAI_MODEL": "YOUR_VLLM_MODEL_NAME",
+  "CLAUDE_MEM_OPENAI_API_KEY": ""
+}
+EOF
+```
+
+If your endpoint requires authentication, set `CLAUDE_MEM_OPENAI_API_KEY`. For local vLLM without auth, leave it empty.
+
 ## Step 3: Install Cursor Hooks
 
 ```bash
@@ -226,14 +244,16 @@ cd claude-mem
 bun install
 bun run build
 
-# Configure provider (Gemini example)
+# Configure provider (OpenAI-compatible / vLLM example)
 $settingsDir = "$env:USERPROFILE\.claude-mem"
 New-Item -ItemType Directory -Force -Path $settingsDir
 
 @"
 {
-  "CLAUDE_MEM_PROVIDER": "gemini",
-  "CLAUDE_MEM_GEMINI_API_KEY": "YOUR_GEMINI_API_KEY"
+  "CLAUDE_MEM_PROVIDER": "openai",
+  "CLAUDE_MEM_OPENAI_BASE_URL": "http://127.0.0.1:8000/v1",
+  "CLAUDE_MEM_OPENAI_MODEL": "YOUR_VLLM_MODEL_NAME",
+  "CLAUDE_MEM_OPENAI_API_KEY": ""
 }
 "@ | Out-File -FilePath "$settingsDir\settings.json" -Encoding UTF8
 

@@ -21,7 +21,7 @@ const RECONNECT_BACKOFF_MS = 10_000;
 const DEFAULT_CHROMA_DATA_DIR = paths.chroma();
 const CHROMA_SUPERVISOR_ID = 'chroma-mcp';
 
-const CHROMA_MCP_PINNED_VERSION = '0.2.6';
+const CHROMA_MCP_LOCAL_PATH = 'D:/AI/Code/agentbuilder/skills/claude-mem/chroma-mcp';
 
 export class ChromaMcpManager {
   private static instance: ChromaMcpManager | null = null;
@@ -168,7 +168,8 @@ export class ChromaMcpManager {
 
       const args = [
         '--python', pythonVersion,
-        `chroma-mcp==${CHROMA_MCP_PINNED_VERSION}`,
+        '--from', CHROMA_MCP_LOCAL_PATH,
+        'chroma-mcp',
         '--client-type', 'http',
         '--host', chromaHost,
         '--port', chromaPort
@@ -193,7 +194,8 @@ export class ChromaMcpManager {
 
     return [
       '--python', pythonVersion,
-      `chroma-mcp==${CHROMA_MCP_PINNED_VERSION}`,
+      '--from', CHROMA_MCP_LOCAL_PATH,
+      'chroma-mcp',
       '--client-type', 'persistent',
       '--data-dir', DEFAULT_CHROMA_DATA_DIR.replace(/\\/g, '/')
     ];

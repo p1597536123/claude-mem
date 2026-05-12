@@ -14,7 +14,7 @@ Settings are managed in `~/.claude-mem/settings.json`. The file is auto-created 
 | Setting                       | Default                         | Description                           |
 |-------------------------------|---------------------------------|---------------------------------------|
 | `CLAUDE_MEM_MODEL`            | `claude-haiku-4-5-20251001`     | Claude model used to compress observations (when using the Claude provider) |
-| `CLAUDE_MEM_PROVIDER`         | `claude`                        | AI provider: `claude`, `gemini`, or `openrouter` |
+| `CLAUDE_MEM_PROVIDER`         | `claude`                        | AI provider: `claude`, `gemini`, `openrouter`, or `openai` |
 | `CLAUDE_MEM_CLAUDE_AUTH_METHOD` | `subscription`                | Claude provider auth mode: `subscription`, `api-key`, or `gateway` |
 | `CLAUDE_MEM_MODE`             | `code`                          | Active mode profile (e.g., `code--es`, `email-investigation`) |
 | `CLAUDE_MEM_CONTEXT_OBSERVATIONS` | `50`                        | Number of observations to inject      |
@@ -44,6 +44,29 @@ See [Gemini Provider](usage/gemini-provider) for detailed configuration and free
 | `CLAUDE_MEM_OPENROUTER_APP_NAME`             | `claude-mem`                | Optional: App name for analytics      |
 
 See [OpenRouter Provider](usage/openrouter-provider) for detailed configuration, free model list, and usage guide.
+
+### OpenAI-Compatible Provider Settings
+
+Use this provider for vLLM or any server that exposes OpenAI Chat Completions.
+
+| Setting                                      | Default | Description |
+|----------------------------------------------|---------|-------------|
+| `CLAUDE_MEM_OPENAI_BASE_URL`                 | —       | Base URL such as `http://127.0.0.1:8000/v1`, or a full `/chat/completions` endpoint |
+| `CLAUDE_MEM_OPENAI_MODEL`                    | —       | Model name served by the endpoint |
+| `CLAUDE_MEM_OPENAI_API_KEY`                  | —       | Optional API key; leave empty for unauthenticated local vLLM |
+| `CLAUDE_MEM_OPENAI_MAX_CONTEXT_MESSAGES`     | `20`    | Max messages in conversation history |
+| `CLAUDE_MEM_OPENAI_MAX_TOKENS`               | `100000` | Token budget safety limit |
+
+Example:
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai",
+  "CLAUDE_MEM_OPENAI_BASE_URL": "http://127.0.0.1:8000/v1",
+  "CLAUDE_MEM_OPENAI_MODEL": "your-vllm-model",
+  "CLAUDE_MEM_OPENAI_API_KEY": ""
+}
+```
 
 ### Claude Gateway Settings
 

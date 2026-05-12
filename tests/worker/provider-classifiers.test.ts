@@ -6,6 +6,10 @@ import {
 import { classifyClaudeError } from '../../src/services/worker/ClaudeProvider.js';
 import { classifyGeminiError } from '../../src/services/worker/GeminiProvider.js';
 import { classifyOpenRouterError } from '../../src/services/worker/OpenRouterProvider.js';
+import {
+  classifyOpenAICompatibleError,
+  normalizeOpenAIBaseUrl,
+} from '../../src/services/worker/OpenAICompatibleProvider.js';
 
 // Hard cases per F4 spec — provider-specific classifiers must map raw HTTP
 // shapes / SDK errors to ClassifiedProviderError with the right kind.
@@ -157,6 +161,32 @@ describe('classifyOpenRouterError', () => {
     const cause = new Error('ECONNRESET');
     const err = classifyOpenRouterError({ cause });
     expect(err.kind).toBe('transient');
+  });
+});
+
+describe('OpenAI-compatible provider helpers', () => {
+  it('normalizes a /v1 base URL to chat completions endpoint', () => {
+    expect(normalizeOpenAIBaseUrl('http://127.0.0.1:8000/v1')).toBe('http://127.0.0.1:8000/v1/chat/completions');
+  });
+
+  it('preserves a full chat completions endpoint', () => {
+    expect(normalizeOpenAIBaseUrl('http://127.0.0.1:8000/v1/chat/completions')).toBe('http://127.0.0.1:8000/v1/chat/completions');
+  });
+
+  it('classifies network error with no status as transient', () => {
+    const cause = new Error('ECONNREFUSED');
+    const err = classifyOpenAICompatibleError({ cause });
+    expect(err.kind).toBe('transient');
+    expect(err.cause).toBe(cause);
+  });
+
+  it('classifies 401 as auth_invalid', () => {
+    const err = classifyOpenAICompatibleError({
+      status: 401,
+      bodyText: 'unauthorized',
+      cause: new Error('401'),
+    });
+    expect(err.kind).toBe('auth_invalid');
   });
 });
 
